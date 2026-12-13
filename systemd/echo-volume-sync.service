@@ -1,0 +1,14 @@
+[Unit]
+Description=OwnTone Echo Volume Synchronization
+After=pipewire.service wireplumber.service
+Wants=pipewire.service wireplumber.service
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/owntone-echo/settings.env
+ExecStart=/usr/bin/python3 %h/.local/lib/owntone-echo/echo-volume-sync.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

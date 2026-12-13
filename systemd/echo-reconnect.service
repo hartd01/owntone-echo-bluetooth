@@ -1,0 +1,10 @@
+[Unit]
+Description=OwnTone On-Demand Echo Connection
+After=pipewire.service wireplumber.service
+Wants=pipewire.service wireplumber.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/owntone-echo/settings.env
+ExecStart=/usr/bin/python3 %h/.local/lib/owntone-echo/echo-reconnect.py
+TimeoutStartSec=90

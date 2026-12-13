@@ -1,0 +1,12 @@
+[Unit]
+Description=OwnTone Echo Bluetooth Audio Bridge
+After=pipewire.service wireplumber.service
+Wants=pipewire.service wireplumber.service
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/owntone-echo/settings.env
+ExecStart=/bin/bash %h/.local/lib/owntone-echo/echo-audio.sh
+Restart=on-failure
+RestartSec=5
+# Deliberately no Install section: controller starts this on demand.

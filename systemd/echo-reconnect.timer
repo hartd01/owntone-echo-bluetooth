@@ -1,0 +1,10 @@
+[Unit]
+Description=Monitor OwnTone Echo Playback Requests
+
+[Timer]
+OnActiveSec=2s
+OnUnitInactiveSec=3s
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
