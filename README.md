@@ -12,7 +12,7 @@ Use an Amazon Echo Dot Max as a selectable OwnTone speaker on a Linux host, with
 
 ## Tested baseline
 
-The original setup was tested on Ubuntu 24.04 LTS, PipeWire 1.0.5, WirePlumber 0.4.17, Docker-hosted OwnTone, Intel Bluetooth and an Echo Dot Max. Direct audio, live FIFO playback, amplification, volume synchronization and on-demand connection/disconnection worked on that machine. Following a reboot, Docker, the timer and volume service were active and the Echo remained disconnected while idle. Final post-reboot audible playback was not separately confirmed.
+The original setup was tested on Ubuntu 24.04 LTS, PipeWire 1.0.5, WirePlumber 0.4.17, Docker-hosted OwnTone, Intel Bluetooth and an Echo Dot Max. Direct audio, live FIFO playback, amplification, volume synchronization and on-demand connection/disconnection worked on that machine. Following a reboot, Docker, the timer and volume service were active and the Echo remained disconnected while idle. Post-reboot Bluetooth reconnection initially failed; power-cycling the adapter restored connectivity. A five-second shutdown timeout resolved a second issue with a stuck FIFO audio bridge. Audible playback and automatic play/pause connection and disconnection were confirmed afterward. A fresh unattended reboot with the fix remains unverified. See [Troubleshooting](TROUBLESHOOTING.md).
 
 This repository generalizes that configuration into reusable templates and scripts. The packaged installer and additional error-handling changes have not been run on the original server. Review and test before installing, particularly on a different distribution or WirePlumber version.
 
